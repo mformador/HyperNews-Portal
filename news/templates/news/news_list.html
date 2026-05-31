@@ -1,0 +1,21 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hyper news</title>
+</head>
+<body>
+    <h2>Hyper news</h2>
+
+    {% for group in grouped_news %}
+        <h4>{{ group.date }}</h4>
+        <ul>
+            {% for item in group.articles %}
+                <li><a href="/news/{{ item.link }}/">{{ item.title }}</a></li>
+            {% endfor %}
+        </ul>
+    {% endfor %}
+
+    <a href="/news/create/">Create</a>
+</body>
+</html>
